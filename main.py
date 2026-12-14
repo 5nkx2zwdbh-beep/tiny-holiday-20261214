@@ -29,6 +29,11 @@ def validate(line):
         raise ValueError(f"anchors missing: {missing}")
     if "window" not in lowered:
         raise ValueError("the holiday lost its window")
+    # A tiny holiday must be doable today with no props: a mug
+    # you already own, a window, and one honest minute.
+    assert "do nothing" in lowered, "the ritual is the pause"
+    assert line.startswith("National"), "holidays get proclamations"
+    assert len(line) <= 140, "the cap is the contest rule"
     return line
 
 
